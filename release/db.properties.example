@@ -1,0 +1,7 @@
+# Salin file ini menjadi db.properties, lalu sesuaikan dengan MySQL di XAMPP Anda.
+# (cek port di XAMPP Control Panel; user/password sesuai pengaturan phpMyAdmin Anda)
+db.host=localhost
+db.port=3306
+db.name=booking_lapangan
+db.user=root
+db.password=

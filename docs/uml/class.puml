@@ -1,0 +1,50 @@
+@startuml
+skinparam classAttributeIconSize 0
+package model {
+  abstract class Lapangan { -id:int\n-nama:String\n-status:String\n+getJenis():Jenis {abstract}\n+hitungTarif(tanggal,jam,durasi)\n+totalTarif(tanggal,jam,durasi) }
+  class LapanganFutsal
+  class LapanganBadminton
+  class Pelanggan <<record>>
+  class BookingRow <<record>>
+  Lapangan <|-- LapanganFutsal
+  Lapangan <|-- LapanganBadminton
+}
+package rules {
+  class TarifService { +kategori(tanggal,jam)\n+harga(jenis,kategori)\n+hitung(jenis,tanggal,jam,durasi)\n+total(slots) }
+  class OperasionalRules { +validasi(tanggal,jam,durasi,sekarang) }
+  class PembayaranRules { +dp(total)\n+tentukanJumlah(...)\n+status(total,dibayar) }
+  class PembatalanPolicy { +evaluasi(awal,sekarang,pengelola,dibayar) }
+  class Waktu
+  class AturanBisnisException
+}
+package service {
+  class BookingService { +buat()\n+bayar()\n+batalkan()\n+reschedule()\n+cari()\n+selesaikanOtomatis() }
+  class LapanganService
+  class PelangganService
+  class JadwalService
+  class LaporanService
+  class StrukService
+  class AuthService
+}
+package config { class DB { +getConnection()\n+tx(work) } }
+package view {
+  class LoginFrame
+  class MainFrame
+  class BookingPanel
+  class JadwalPanel
+  class LapanganPanel
+  class PelangganPanel
+  class LaporanPanel
+  class DashboardPanel
+}
+BookingService ..> TarifService
+BookingService ..> OperasionalRules
+BookingService ..> PembayaranRules
+BookingService ..> PembatalanPolicy
+BookingService ..> DB
+Lapangan ..> TarifService
+view ..> service
+LoginFrame --> MainFrame
+MainFrame *-- BookingPanel
+MainFrame *-- JadwalPanel
+@enduml

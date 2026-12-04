@@ -1,0 +1,16 @@
+@startuml
+hide circle
+skinparam linetype ortho
+entity admin { * id : INT <<PK>>\n--\n username : VARCHAR(50) <<UK>>\n password_hash : CHAR(64)\n nama_lengkap : VARCHAR(100) }
+entity lapangan { * id : INT <<PK>>\n--\n nama : VARCHAR(100) <<UK>>\n jenis : ENUM(FUTSAL,BADMINTON)\n status : ENUM(ACTIVE,INACTIVE,MAINTENANCE) }
+entity pelanggan { * id : INT <<PK>>\n--\n nama : VARCHAR(100)\n telepon : VARCHAR(20) }
+entity booking { * id : INT <<PK>>\n--\n lapangan_id : INT <<FK>>\n pelanggan_id : INT <<FK>>\n total : DECIMAL(12,2)\n status_booking : ENUM\n status_pembayaran : ENUM\n catatan : VARCHAR(255)\n dibuat_pada : DATETIME\n dibatalkan_pada : DATETIME }
+entity detail_booking { * id : INT <<PK>>\n--\n booking_id : INT <<FK>>\n lapangan_id : INT <<FK>>\n tanggal_pakai : DATE\n jam_mulai : TIME\n jam_selesai : TIME\n kategori_tarif : ENUM\n harga : DECIMAL(12,2)\n slot_aktif : TINYINT }
+entity pembayaran { * id : INT <<PK>>\n--\n booking_id : INT <<FK>>\n jenis : ENUM(DP,FULL,PELUNASAN,REFUND)\n jumlah : DECIMAL(12,2)\n metode : VARCHAR(30)\n tanggal_bayar : DATETIME\n keterangan : VARCHAR(255) }
+lapangan ||--o{ booking
+pelanggan ||--o{ booking
+booking ||--|{ detail_booking
+booking ||--o{ pembayaran
+lapangan ||--o{ detail_booking
+note bottom of detail_booking : UNIQUE (lapangan_id, tanggal_pakai, jam_mulai, slot_aktif)\nmencegah double booking
+@enduml
