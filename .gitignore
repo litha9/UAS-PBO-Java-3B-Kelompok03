@@ -1,0 +1,26 @@
+
+# Konfigurasi database pribadi
+db.properties
+release/db.properties
+
+# File hasil kompilasi
+out/
+build/
+*.class
+
+# File konfigurasi dan cache IDE
+.vscode/
+.idea/
+*.iml
+
+# File sistem operasi
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# File log
+*.log
+
+# File sementara
+*.tmp
+*.bak
